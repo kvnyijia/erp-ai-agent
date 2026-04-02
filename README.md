@@ -15,7 +15,7 @@ Atlas ERP is a pnpm monorepo ERP demo with a Next.js frontend, an Express + Type
 - `apps/web`: Next.js frontend with sidebar layout, dashboard, tables, and chat UI
 - `apps/api`: Express API, Postgres repository, LLM abstraction, orchestration, and backend tests
 - `packages/shared`: shared request/response and domain types
-- `db`: SQL schema, SQL seed data, and seed runner
+- `apps/api/db`: SQL schema, SQL seed data, and seed runner
 
 ## Setup
 
@@ -103,3 +103,8 @@ In real mode, the backend uses native OpenAI tool/function calling via the SDK. 
 - https://platform.openai.com/docs/api-reference/responses
 - https://platform.openai.com/docs/guides/function-calling
 
+# DB creation
+
+```bash
+docker run --name erp-ai-agent-postgres -e POSTGRES_PASSWORD={YOUR_PASSWORD} -p 5432:5432 -d postgres
+```

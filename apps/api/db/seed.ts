@@ -11,8 +11,8 @@ const databaseUrl =
   process.env.POSTGRES_URL ?? "postgres://postgres:postgres@localhost:5432/erp_ai_agent";
 
 const run = async () => {
-  const schemaPath = path.resolve(process.cwd(), "../../db/schema.sql");
-  const seedPath = path.resolve(process.cwd(), "../../db/seed.sql");
+  const schemaPath = path.resolve(process.cwd(), "db/schema.sql");
+  const seedPath = path.resolve(process.cwd(), "db/seed.sql");
   const [schemaSql, seedSql] = await Promise.all([
     readFile(schemaPath, "utf8"),
     readFile(seedPath, "utf8")
@@ -29,7 +29,6 @@ const run = async () => {
     await client.query(schemaSql);
     await client.query(seedSql);
     await client.query("COMMIT");
-    // eslint-disable-next-line no-console
     console.log("Database schema and seed data applied.");
   } catch (error) {
     await client.query("ROLLBACK");

@@ -7,9 +7,9 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
-    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\" \"db/**/*.ts\"",
     "test": "vitest run",
-    "db:seed": "tsx ../../db/seed.ts"
+    "db:seed": "tsx db/seed.ts"
   },
   "dependencies": {
     "@erp/shared": "workspace:*",
@@ -33,4 +33,3 @@
     "vitest": "^3.1.3"
   }
 }
-
